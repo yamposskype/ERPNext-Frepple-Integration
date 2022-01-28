@@ -16,6 +16,7 @@ frappe.ui.form.on('Frepple Integration Data Fetching', {
 			},
 		})
 	},
+	
 	select_all(frm){
 		var fields = frm.fields_dict;
 		for (const field in fields)
