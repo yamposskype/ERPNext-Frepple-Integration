@@ -2,7 +2,15 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on('Frepple Manufacturing Order', {
-	// refresh: function(frm) {
-
-	// }
+	after_save:function(frm){
+		frm.call({
+			method:"generate_erp_wo",
+			args:{
+				doc: frm.doc
+			},
+			callback:function(r){
+				console.log(r.message)
+			},
+		})
+	}
 });
